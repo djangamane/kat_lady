@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Liaisons | Elite Companionship</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4b0028',
+                        secondary: '#c08ad6',
+                        accent: '#ff6f9e',
+                        ink: '#f7e8ff',
+                        surface: '#2d1023',
+                        surfaceLight: '#3a162d'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Raleway:wght@300;400;500;600&display=swap');
+
+        :root {
+            --velvet-primary: #4b0028;
+            --velvet-primary-dark: #1d0513;
+            --velvet-secondary: #c08ad6;
+            --velvet-accent: #ff6f9e;
+            --velvet-surface: #2d1023;
+            --velvet-surface-soft: rgba(58, 22, 45, 0.82);
+            --velvet-text: #f7e8ff;
+            --velvet-muted: #dec1f1;
+        }
+
+        body {
+            font-family: 'Raleway', sans-serif;
+            background: radial-gradient(circle at top, rgba(122, 46, 95, 0.35), transparent 55%), linear-gradient(135deg, #0b0106, #210616, #400a24);
+            background-color: #0b0106;
+            color: var(--velvet-text);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Great Vibes', cursive;
+            letter-spacing: 0.04em;
+            color: var(--velvet-secondary);
+        }
+
+        h1.font-bold, h2.font-bold, h3.font-bold, h4.font-bold,
+        h1.font-semibold, h2.font-semibold, h3.font-semibold, h4.font-semibold {
+            font-weight: 500;
+        }
+
+        .age-gate {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(8, 0, 8, 0.92);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .gallery-image {
+            transition: all 0.3s ease;
+        }
+        .gallery-image:hover {
+            transform: scale(1.03);
+            box-shadow: 0 18px 40px rgba(255, 111, 158, 0.25);
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: var(--velvet-secondary);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        .nav-link:hover {
+            color: var(--velvet-secondary);
+        }
+        .card-velvet {
+            background: var(--velvet-surface-soft);
+            border: 1px solid rgba(192, 138, 214, 0.22);
+            box-shadow: 0 14px 35px rgba(9, 0, 6, 0.55);
+        }
+        .text-muted {
+            color: var(--velvet-muted);
+        }
+        .btn-velvet {
+            background: var(--velvet-secondary);
+            color: var(--velvet-primary);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+        }
+        .btn-velvet:hover {
+            background: #d7b8ef;
+            box-shadow: 0 12px 30px rgba(192, 138, 214, 0.35);
+            transform: translateY(-1px);
+        }
+        .btn-velvet-outline {
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            color: var(--velvet-text);
+            transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+        }
+        .btn-velvet-outline:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--velvet-secondary);
+            transform: translateY(-1px);
+        }
+        .contact-field {
+            background: rgba(20, 4, 17, 0.85);
+            border: 1px solid rgba(192, 138, 214, 0.35);
+            color: var(--velvet-text);
+        }
+        .contact-field:focus {
+            border-color: var(--velvet-secondary);
+            box-shadow: 0 0 0 3px rgba(192, 138, 214, 0.3);
+        }
+        .contact-field::placeholder {
+            color: rgba(222, 193, 241, 0.6);
+        }
+    </style>
+</head>
+<body class="min-h-screen text-ink">
+    <!-- Age Verification Modal -->
+    <div id="ageGate" class="age-gate">
+        <div class="card-velvet text-ink p-8 rounded-2xl max-w-md text-center">
+            <h2 class="text-4xl font-semibold mb-4">Welcome to Luxe Liaisons</h2>
+            <p class="mb-6">This website contains adult content and is intended for visitors 18 years of age or older.</p>
+            <div class="flex justify-center space-x-4">
+                <button id="confirmAge" class="btn-velvet font-semibold px-6 py-2 rounded-full transition">
+                    I am 18 or older
+                </button>
+                <button id="denyAge" class="btn-velvet-outline font-semibold px-6 py-2 rounded-full transition">
+                    I am under 18
+                </button>
+            </div>
+            <p class="text-xs mt-6 text-muted">By entering this site, you agree to our Terms of Service and confirm this is legal in your jurisdiction.</p>
+        </div>
+    </div>
+
+
+    <!-- Navigation -->
+    <nav class="bg-primary/90 backdrop-blur-md text-ink shadow-2xl sticky top-0 z-50 border-b border-secondary/30">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <span class="text-xl tracking-[0.35em] uppercase">Luxe Liaisons</span>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="nav-link">HOME</a>
+                <a href="#about" class="nav-link">ABOUT</a>
+                <a href="#services" class="nav-link">SERVICES</a>
+                <a href="#gallery" class="nav-link">GALLERY</a>
+                <a href="#contact" class="nav-link">CONTACT</a>
+            </div>
+            <button class="md:hidden focus:outline-none" id="mobileMenuButton">
+                <i data-feather="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden bg-surfaceLight/95 text-ink w-full py-2 px-4 shadow-lg border-b border-secondary/20">
+        <div class="flex flex-col space-y-3">
+            <a href="#home" class="py-2 border-b border-secondary/20">HOME</a>
+            <a href="#about" class="py-2 border-b border-secondary/20">ABOUT</a>
+            <a href="#services" class="py-2 border-b border-secondary/20">SERVICES</a>
+            <a href="#gallery" class="py-2 border-b border-secondary/20">GALLERY</a>
+            <a href="#contact" class="py-2">CONTACT</a>
+        </div>
+    </div>
+
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center bg-cover bg-center" style="background-image: linear-gradient(rgba(75, 0, 40, 0.75), rgba(18, 3, 24, 0.88)), url('http://static.photos/black/1200x630/1');">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-[#130312]/30 to-[#0b0106]"></div>
+        <div class="container mx-auto px-4 text-center text-ink relative">
+            <h1 class="text-5xl md:text-7xl font-semibold mb-6">Elite Companionship</h1>
+            <p class="text-xl md:text-2xl mb-10 max-w-3xl mx-auto text-muted">Discreet, passionate experiences curated for the gentleman who savors luxury and sincere connection.</p>
+            <div class="flex justify-center space-x-4">
+                <a href="#contact" class="btn-velvet px-8 py-3 rounded-full uppercase tracking-[0.25em] text-xs md:text-sm">Request Booking</a>
+                <a href="#about" class="btn-velvet-outline px-8 py-3 rounded-full uppercase tracking-[0.25em] text-xs md:text-sm">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- About Section -->
+    <section id="about" class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="card-velvet rounded-3xl p-10 md:p-16 flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <img src="kat1.png" alt="Sophisticated Companion" class="rounded-[2rem] shadow-2xl w-full h-auto border border-secondary/20">
+                </div>
+                <div class="md:w-1/2">
+                    <h2 class="text-5xl mb-6">About Kat</h2>
+                    <p class="text-lg mb-4 text-muted">With a refined background in sales and luxury client care, Kat brings an intoxicating mix of polish, warmth, and playful intrigue to every connection.</p>
+                    <p class="text-lg mb-6 text-muted">Her elegant presence, quick wit, and cultured taste make her the perfect confidante for art openings, executive dinners, or private escapes reserved for the truly discerning.</p>
+                    <div class="grid grid-cols-2 gap-4 mb-6 text-sm uppercase tracking-[0.2em]">
+                        <div class="flex items-center space-x-2">
+                            <i data-feather="globe" class="text-secondary"></i>
+                            <span>Well-Traveled</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <i data-feather="book" class="text-secondary"></i>
+                            <span>Highly Educated</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <i data-feather="music" class="text-secondary"></i>
+                            <span>Arts Connoisseur</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <i data-feather="heart" class="text-secondary"></i>
+                            <span>Discreet & Professional</span>
+                        </div>
+                    </div>
+                    <a href="#services" class="inline-block btn-velvet px-8 py-3 rounded-full uppercase tracking-[0.25em] text-xs md:text-sm">View Services</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Services Section -->
+    <section id="services" class="py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="text-5xl text-center mb-12">Companionship Services</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="card-velvet p-8 rounded-2xl hover:-translate-y-1 transition transform">
+                    <div class="text-secondary mb-4">
+                        <i data-feather="clock" class="w-10 h-10"></i>
+                    </div>
+                    <h3 class="text-3xl mb-3">Evening Engagement</h3>
+                    <p class="mb-4 text-muted">Perfect for red-carpet moments, charity galas, or a candlelit tasting menu. Minimum 4 hours.</p>
+                    <p class="font-semibold text-secondary">Starting at $1,200</p>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="card-velvet p-8 rounded-2xl hover:-translate-y-1 transition transform">
+                    <div class="text-secondary mb-4">
+                        <i data-feather="calendar" class="w-10 h-10"></i>
+                    </div>
+                    <h3 class="text-3xl mb-3">Weekend Retreat</h3>
+                    <p class="mb-4 text-muted">Indulge in a decadent escape with bespoke itineraries, unrushed laughter, and uninterrupted chemistry.</p>
+                    <p class="font-semibold text-secondary">Starting at $5,000</p>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="card-velvet p-8 rounded-2xl hover:-translate-y-1 transition transform">
+                    <div class="text-secondary mb-4">
+                        <i data-feather="map-pin" class="w-10 h-10"></i>
+                    </div>
+                    <h3 class="text-3xl mb-3">Travel Companion</h3>
+                    <p class="mb-4 text-muted">Curated adventures across the globe with seamless planning, elevated style, and remarkable privacy.</p>
+                    <p class="font-semibold text-secondary">Contact for Pricing</p>
+                </div>
+            </div>
+            
+            <div class="mt-12 card-velvet p-8 rounded-2xl">
+                <h3 class="text-4xl mb-4">Important Information</h3>
+                <p class="mb-4 text-muted">All engagements are for time and companionship only. Any other experiences are private decisions between consenting adults and are never contracted nor compensated.</p>
+                <p class="text-sm text-muted">A 20% retainer is required to secure appointments. Cancellations within 48 hours forfeit the retainer. Full terms are shared during booking for your discretion.</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="text-5xl text-center mb-12">Gallery</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Gallery Image 1 -->
+                <div class="gallery-image overflow-hidden rounded-3xl card-velvet">
+                    <img src="http://static.photos/black/640x360/2" alt="Evening Attire" class="w-full h-64 object-cover">
+                    <div class="p-4 border-t border-secondary/20">
+                        <p class="text-muted uppercase tracking-[0.3em] text-xs">Evening Elegance</p>
+                    </div>
+                </div>
+                
+                <!-- Gallery Image 2 -->
+                <div class="gallery-image overflow-hidden rounded-3xl card-velvet">
+                    <img src="http://static.photos/black/640x360/3" alt="Travel Companion" class="w-full h-64 object-cover">
+                    <div class="p-4 border-t border-secondary/20">
+                        <p class="text-muted uppercase tracking-[0.3em] text-xs">Travel Companion</p>
+                    </div>
+                </div>
+                
+                <!-- Gallery Image 3 -->
+                <div class="gallery-image overflow-hidden rounded-3xl card-velvet">
+                    <img src="http://static.photos/black/640x360/4" alt="Social Events" class="w-full h-64 object-cover">
+                    <div class="p-4 border-t border-secondary/20">
+                        <p class="text-muted uppercase tracking-[0.3em] text-xs">Social Events</p>
+                    </div>
+                </div>
+                
+                <!-- Gallery Image 4 -->
+                <div class="gallery-image overflow-hidden rounded-3xl card-velvet">
+                    <img src="http://static.photos/black/640x360/5" alt="Business Functions" class="w-full h-64 object-cover">
+                    <div class="p-4 border-t border-secondary/20">
+                        <p class="text-muted uppercase tracking-[0.3em] text-xs">Business Functions</p>
+                    </div>
+                </div>
+                
+                <!-- Gallery Image 5 -->
+                <div class="gallery-image overflow-hidden rounded-3xl card-velvet">
+                    <img src="http://static.photos/black/640x360/6" alt="Luxury Lifestyle" class="w-full h-64 object-cover">
+                    <div class="p-4 border-t border-secondary/20">
+                        <p class="text-muted uppercase tracking-[0.3em] text-xs">Luxury Lifestyle</p>
+                    </div>
+                </div>
+                
+                <!-- Gallery Image 6 -->
+                <div class="gallery-image overflow-hidden rounded-3xl card-velvet">
+                    <img src="http://static.photos/black/640x360/7" alt="Fine Dining" class="w-full h-64 object-cover">
+                    <div class="p-4 border-t border-secondary/20">
+                        <p class="text-muted uppercase tracking-[0.3em] text-xs">Fine Dining</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Testimonials Section -->
+    <section class="py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="text-5xl text-center mb-12">Client Testimonials</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="card-velvet p-8 rounded-3xl">
+                    <div class="flex items-center mb-4 text-secondary">
+                        <i data-feather="star" class="mr-1"></i>
+                        <i data-feather="star" class="mr-1"></i>
+                        <i data-feather="star" class="mr-1"></i>
+                        <i data-feather="star" class="mr-1"></i>
+                        <i data-feather="star"></i>
+                    </div>
+                    <p class="italic mb-4 text-muted">"Kat was the perfect companion for our charity gala. Her poise and conversation made the evening shimmer. She elevates every introduction."</p>
+                    <p class="uppercase tracking-[0.25em] text-xs text-secondary">— J.R., New York</p>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="card-velvet p-8 rounded-3xl">
+                    <div class="flex items-center mb-4 text-secondary">
+                        <i data-feather="star" class="mr-1"></i>
+                        <i data-feather="star" class="mr-1"></i>
+                        <i data-feather="star" class="mr-1"></i>
+                        <i data-feather="star" class="mr-1"></i>
+                        <i data-feather="star"></i>
+                    </div>
+                    <p class="italic mb-4 text-muted">"Discretion and professionalism at their finest. Our weekend in Vegas was flawless—her insight into the city's hidden gems was intoxicating."</p>
+                    <p class="uppercase tracking-[0.25em] text-xs text-secondary">— M.K., Texas</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="text-5xl text-center mb-12">Request Booking</h2>
+            <div class="max-w-2xl mx-auto card-velvet p-10 rounded-3xl shadow-2xl">
+                <form id="bookingForm">
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label for="name" class="block mb-2 text-muted uppercase tracking-[0.2em] text-xs">Name</label>
+                            <input type="text" id="name" class="contact-field w-full px-4 py-3 rounded focus:outline-none" placeholder="Your full name">
+                        </div>
+                        <div>
+                            <label for="email" class="block mb-2 text-muted uppercase tracking-[0.2em] text-xs">Email</label>
+                            <input type="email" id="email" class="contact-field w-full px-4 py-3 rounded focus:outline-none" placeholder="Discreet email">
+                        </div>
+                    </div>
+                    <div class="mb-6">
+                        <label for="phone" class="block mb-2 text-muted uppercase tracking-[0.2em] text-xs">Phone Number</label>
+                        <input type="tel" id="phone" class="contact-field w-full px-4 py-3 rounded focus:outline-none" placeholder="Optional contact">
+                    </div>
+                    <div class="mb-6">
+                        <label for="service" class="block mb-2 text-muted uppercase tracking-[0.2em] text-xs">Service Type</label>
+                        <select id="service" class="contact-field w-full px-4 py-3 rounded focus:outline-none">
+                            <option value="">Select Service</option>
+                            <option value="evening">Evening Engagement</option>
+                            <option value="weekend">Weekend Retreat</option>
+                            <option value="travel">Travel Companion</option>
+                            <option value="custom">Custom Arrangement</option>
+                        </select>
+                    </div>
+                    <div class="mb-6">
+                        <label for="date" class="block mb-2 text-muted uppercase tracking-[0.2em] text-xs">Preferred Date</label>
+                        <input type="date" id="date" class="contact-field w-full px-4 py-3 rounded focus:outline-none">
+                    </div>
+                    <div class="mb-6">
+                        <label for="message" class="block mb-2 text-muted uppercase tracking-[0.2em] text-xs">Additional Information</label>
+                        <textarea id="message" rows="4" class="contact-field w-full px-4 py-3 rounded focus:outline-none" placeholder="Share your vision..."></textarea>
+                    </div>
+                    <div class="mb-6">
+                        <div class="flex items-center">
+                            <input type="checkbox" id="consent" class="mr-2">
+                            <label for="consent" class="text-sm text-muted">I confirm I am 18+ and understand this is for time and companionship only</label>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full btn-velvet px-8 py-3 rounded-full uppercase tracking-[0.25em] text-xs md:text-sm">Submit Booking Request</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="bg-primary/80 backdrop-blur-lg text-ink py-12 border-t border-secondary/30">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-4xl mb-4">Luxe Liaisons</h3>
+                    <p class="text-muted">Elite companionship services for discerning individuals.</p>
+                </div>
+                <div>
+                    <h3 class="text-4xl mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="hover:text-secondary transition uppercase tracking-[0.25em] text-xs text-muted">Home</a></li>
+                        <li><a href="#about" class="hover:text-secondary transition uppercase tracking-[0.25em] text-xs text-muted">About</a></li>
+                        <li><a href="#services" class="hover:text-secondary transition uppercase tracking-[0.25em] text-xs text-muted">Services</a></li>
+                        <li><a href="#gallery" class="hover:text-secondary transition uppercase tracking-[0.25em] text-xs text-muted">Gallery</a></li>
+                        <li><a href="#contact" class="hover:text-secondary transition uppercase tracking-[0.25em] text-xs text-muted">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-4xl mb-4">Contact</h3>
+                    <p class="mb-2 text-muted">booking@luxeliaisons.com</p>
+                    <p class="text-muted">+1 (978) 419-6391</p>
+                </div>
+                <div>
+                    <h3 class="text-4xl mb-4">Legal</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-secondary transition uppercase tracking-[0.25em] text-xs text-muted">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-secondary transition uppercase tracking-[0.25em] text-xs text-muted">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-secondary transition uppercase tracking-[0.25em] text-xs text-muted">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-secondary/30 mt-8 pt-8 text-center text-muted text-xs tracking-[0.2em] uppercase">
+                <p>&copy; 2023 Luxe Liaisons. All rights reserved.</p>
+                <p class="mt-2 text-muted">This website is for adults only (18+). All services are for time and companionship only.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        // Age Verification
+        document.addEventListener('DOMContentLoaded', function() {
+            feather.replace();
+            
+            const ageGate = document.getElementById('ageGate');
+            const confirmAge = document.getElementById('confirmAge');
+            const denyAge = document.getElementById('denyAge');
+            
+            // Check if age has been confirmed
+            if(!localStorage.getItem('ageConfirmed')) {
+                ageGate.style.display = 'flex';
+            } else {
+                ageGate.style.display = 'none';
+            }
+            
+            confirmAge.addEventListener('click', function() {
+                localStorage.setItem('ageConfirmed', 'true');
+                ageGate.style.display = 'none';
+            });
+            
+            denyAge.addEventListener('click', function() {
+                window.location.href = 'https://www.google.com';
+            });
+            
+            // Mobile Menu Toggle
+            const mobileMenuButton = document.getElementById('mobileMenuButton');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            mobileMenuButton.addEventListener('click', function() {
+                if(mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.remove('hidden');
+                } else {
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    if(this.getAttribute('href') === '#') return;
+                    
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if(target) {
+                        window.scrollTo({
+                            top: target.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Close mobile menu if open
+                        if(!mobileMenu.classList.contains('hidden')) {
+                            mobileMenu.classList.add('hidden');
+                        }
+                    }
+                });
+            });
+            
+            // Form submission
+            const bookingForm = document.getElementById('bookingForm');
+            if(bookingForm) {
+                bookingForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Thank you for your booking request. We will respond within 24 hours.');
+                    this.reset();
+                });
+            }
+        });
+    </script>
+</body>
+</html>
